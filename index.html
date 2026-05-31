@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Super Fresh Cleaning Voucher</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F0FDF4; /* Mint 50 Tint */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden text-center p-8 space-y-6">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-md mb-3">
+                ✨
+            </div>
+            <h1 class="text-3xl font-extrabold text-emerald-800 tracking-tight">Super Fresh</h1>
+            <p class="text-emerald-600 font-semibold text-sm mt-1">Sparkling Savings on Cleaning Appointments</p>
+        </div>
+
+        <!-- Voucher Box -->
+        <div class="bg-emerald-50 rounded-2xl border border-emerald-200/50 p-6 space-y-4">
+            <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-[10px] tracking-widest uppercase px-3 py-1 rounded-full">
+                CLEANING VOUCHER
+            </span>
+            <p id="headingText" class="text-lg font-bold text-emerald-900 px-2">A sparkling gift has arrived!</p>
+            <h2 id="discountText" class="text-5xl font-black text-emerald-800">15% OFF</h2>
+            <p id="bodyText" class="text-emerald-700 text-sm px-4">Applied directly to your next professional cleaning appointment.</p>
+        </div>
+
+        <!-- Recipient Detail Card -->
+        <div class="bg-[#F0FDF4] rounded-2xl p-4 border border-emerald-100">
+            <span class="block text-[10px] font-extrabold text-emerald-600 tracking-wider uppercase">RECIPIENT VALUE</span>
+            <p id="recipientName" class="text-emerald-900 font-bold text-lg mt-1">-</p>
+        </div>
+
+        <!-- Code Block -->
+        <div class="space-y-2">
+            <span class="text-[10px] font-extrabold text-emerald-600 tracking-widest uppercase">VOUCHER CODE</span>
+            <div id="voucherCode" class="bg-emerald-100 text-emerald-900 text-2xl font-mono font-bold tracking-[0.2em] rounded-xl py-3 max-w-[240px] mx-auto border border-emerald-200">
+                ------
+            </div>
+            <p class="text-xs text-emerald-700 pt-2">Present this code at check-out or booking to redeem your savings.</p>
+        </div>
+    </div>
+
+    <script>
+        // Extract URL parameter helper
+        const urlParams = new URLSearchParams(window.location.search);
+        const discount = urlParams.get('discount') || '0';
+        const name = decodeURIComponent(urlParams.get('name') || 'Valued Guest');
+        const code = urlParams.get('code') || 'FRESH24';
+
+        // Update the page elements dynamically
+        document.getElementById('discountText').innerText = `${discount}% OFF`;
+        document.getElementById('recipientName').innerText = name;
+        document.getElementById('voucherCode').innerText = code;
+        
+        // Dynamically adjust heading text based on name presence
+        if (name !== 'Valued Guest') {
+            document.getElementById('headingText').innerText = `A sparkling cleaning gift for ${name}!`;
+        }
+    </script>
+</body>
+</html>
