@@ -3,70 +3,351 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Super Fresh Cleaning Voucher</title>
-    <!-- Tailwind CSS for modern styling -->
+    <title>Super Fresh - Redeem Your Referral Discount</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for easy icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        fresh: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F0FDF4; /* Mint 50 Tint */
+            background-color: #f3fcf7;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(140, 60%, 94%, 1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(145, 60%, 92%, 1) 0px, transparent 50%);
+        }
+        .display-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Ticket Dashed Divider */
+        .ticket-dashed {
+            background-image: linear-gradient(to right, #10b981 50%, transparent 50%);
+            background-size: 12px 2px;
+            background-repeat: repeat-x;
+        }
+        /* Sparkle float animation */
+        @keyframes Float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-6px) scale(1.08); }
+        }
+        .float-sparkle {
+            animation: Float 3s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="flex items-center justify-center min-h-screen p-4">
+<body class="min-h-screen flex flex-col items-center justify-between antialiased">
 
-    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden text-center p-8 space-y-6">
-        <!-- Brand Header -->
-        <div class="flex flex-col items-center">
-            <div class="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl shadow-md mb-3">
-                ✨
+    <!-- Top Navigation Premium Logo Header -->
+    <header class="w-full max-w-5xl px-6 py-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-fresh-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-fresh-600/20">
+                <i class="fa-solid fa-sparkles text-lg float-sparkle"></i>
             </div>
-            <h1 class="text-3xl font-extrabold text-emerald-800 tracking-tight">Super Fresh</h1>
-            <p class="text-emerald-600 font-semibold text-sm mt-1">Sparkling Savings on Cleaning Appointments</p>
-        </div>
-
-        <!-- Voucher Box -->
-        <div class="bg-emerald-50 rounded-2xl border border-emerald-200/50 p-6 space-y-4">
-            <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-[10px] tracking-widest uppercase px-3 py-1 rounded-full">
-                CLEANING VOUCHER
-            </span>
-            <p id="headingText" class="text-lg font-bold text-emerald-900 px-2">A sparkling gift has arrived!</p>
-            <h2 id="discountText" class="text-5xl font-black text-emerald-800">15% OFF</h2>
-            <p id="bodyText" class="text-emerald-700 text-sm px-4">Applied directly to your next professional cleaning appointment.</p>
-        </div>
-
-        <!-- Recipient Detail Card -->
-        <div class="bg-[#F0FDF4] rounded-2xl p-4 border border-emerald-100">
-            <span class="block text-[10px] font-extrabold text-emerald-600 tracking-wider uppercase">RECIPIENT VALUE</span>
-            <p id="recipientName" class="text-emerald-900 font-bold text-lg mt-1">-</p>
-        </div>
-
-        <!-- Code Block -->
-        <div class="space-y-2">
-            <span class="text-[10px] font-extrabold text-emerald-600 tracking-widest uppercase">VOUCHER CODE</span>
-            <div id="voucherCode" class="bg-emerald-100 text-emerald-900 text-2xl font-mono font-bold tracking-[0.2em] rounded-xl py-3 max-w-[240px] mx-auto border border-emerald-200">
-                ------
+            <div>
+                <h1 class="display-font text-xl font-bold text-fresh-950 tracking-tight leading-none">Super Fresh</h1>
+                <p class="text-[10px] uppercase tracking-wider text-fresh-700 font-semibold mt-0.5">Premium Cleaning Services</p>
             </div>
-            <p class="text-xs text-emerald-700 pt-2">Present this code at check-out or booking to redeem your savings.</p>
         </div>
+        <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-fresh-800">
+            <a href="https://www.instagram.com/superfreshtt/" target="_blank" class="hover:text-fresh-600 transition">Instagram</a>
+            <a href="https://www.tiktok.com/@superfreshtt" target="_blank" class="hover:text-fresh-600 transition">TikTok</a>
+            <a href="https://wa.me/18683273293" target="_blank" class="bg-fresh-600 text-white px-4 py-2 rounded-full hover:bg-fresh-700 transition shadow-sm">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-md px-4 py-6 flex-grow flex flex-col justify-center">
+
+        <!-- Card Section -->
+        <div class="bg-white rounded-[32px] shadow-xl shadow-fresh-900/5 border border-fresh-100 overflow-hidden p-6 sm:p-8">
+            
+            <!-- Dynamic Referral Title -->
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-1.5 bg-fresh-50 text-fresh-700 text-xs font-bold px-3 py-1.5 rounded-full border border-fresh-200/50 uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-gift"></i> Exclusive Referral Reward
+                </span>
+                <h2 id="welcome-message" class="display-font text-2xl font-bold text-fresh-950 tracking-tight mt-1">
+                    Your Savings are Ready!
+                </h2>
+                <p id="sub-message" class="text-sm text-slate-500 mt-1.5">
+                    Unlock professional home and office cleaning discounts
+                </p>
+            </div>
+
+            <!-- THE TICKET / VOUCHER VIEW -->
+            <div class="relative bg-gradient-to-br from-fresh-50 to-emerald-50/30 border border-fresh-105 rounded-2xl p-6 mb-6 overflow-hidden">
+                <!-- Half-circle cutouts side notches -->
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 w-6 h-6 bg-white border border-fresh-105 rounded-full"></div>
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 w-6 h-6 bg-white border border-fresh-105 rounded-full"></div>
+                
+                <!-- Sparkle background designs -->
+                <i class="fa-solid fa-sparkles absolute right-4 top-4 text-fresh-200/50 text-2xl"></i>
+                <i class="fa-solid fa-sparkles absolute left-4 bottom-4 text-fresh-200/40 text-xl"></i>
+
+                <!-- Name & Subtitle -->
+                <div class="text-center pb-4 border-b border-dashed border-fresh-200">
+                    <p class="text-[10px] font-bold text-fresh-700 uppercase tracking-widest">OFFER PREPARED FOR</p>
+                    <p id="voucher-name" class="display-font text-lg font-bold text-fresh-950 mt-1">Valued Customer</p>
+                </div>
+
+                <!-- Main discount badge -->
+                <div class="text-center py-6">
+                    <span id="voucher-discount" class="display-font text-5xl font-extrabold text-fresh-700 tracking-tight leading-none">
+                        15%
+                    </span>
+                    <span class="display-font text-2xl font-bold text-fresh-700">OFF</span>
+                    <p class="text-xs text-slate-500 font-medium mt-1.5">On Your Next Premium Cleaning Session</p>
+                </div>
+
+                <!-- Ticket dashed line divider -->
+                <div class="w-full ticket-dashed h-0.5 my-2"></div>
+
+                <!-- Coupon code copy card -->
+                <div class="text-center pt-4">
+                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-2">VOUCHER REDEEM CODE</p>
+                    
+                    <button onclick="copyVoucherCode()" class="group relative w-full bg-white border border-fresh-200 hover:border-fresh-400 rounded-xl px-4 py-3 flex items-center justify-between transition-all duration-200 hover:shadow-md active:scale-[0.98]">
+                        <span id="voucher-code" class="display-font font-bold text-lg text-fresh-950 tracking-wider">
+                            FRESH-LOYALTY
+                        </span>
+                        <div class="flex items-center gap-1 text-fresh-700 font-bold text-xs">
+                            <span id="copy-btn-text">Copy</span>
+                            <i id="copy-btn-icon" class="fa-regular fa-copy"></i>
+                        </div>
+                        
+                        <!-- Mini popup notification inside card on copy -->
+                        <div id="copy-toast" class="absolute inset-0 bg-fresh-600 rounded-xl flex items-center justify-center text-white text-xs font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+                            <i class="fa-solid fa-check mr-1.5"></i> Code Copied!
+                        </div>
+                    </button>
+                    <p class="text-[10px] text-slate-400 mt-2">Tap copy then select a messaging option below</p>
+                </div>
+            </div>
+
+            <!-- REDEEM ACTIONS AREA -->
+            <div class="space-y-3.5">
+                
+                <!-- WhatsApp Action -->
+                <button id="whatsapp-btn" onclick="redeemWhatsApp()" class="w-full h-14 bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.99] text-white rounded-2xl flex items-center justify-between px-6 transition font-bold shadow-md shadow-[#25D366]/20">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span class="text-sm">Redeem on WhatsApp</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+
+                <!-- Instagram Action -->
+                <button id="instagram-btn" onclick="redeemInstagram()" class="w-full h-14 bg-gradient-to-r from-[#833AB4] via-[#F56040] to-[#FCAF45] hover:opacity-95 active:scale-[0.99] text-white rounded-2xl flex items-center justify-between px-6 transition font-bold shadow-md shadow-[#F56040]/15">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-2xl"></i>
+                        <span class="text-sm">Redeem with Instagram DM</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+
+                <!-- TikTok Follow -->
+                <a href="https://www.tiktok.com/@superfreshtt" target="_blank" class="w-full h-14 bg-[#111111] hover:bg-black active:scale-[0.99] text-white rounded-2xl flex items-center justify-between px-6 transition font-bold shadow-md">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-tiktok text-xl"></i>
+                        <span class="text-sm">Follow us on TikTok</span>
+                    </div>
+                    <i class="fa-solid fa-plus text-sm"></i>
+                </a>
+
+            </div>
+
+            <!-- MANUAL ENTRY SCREEN STATE -->
+            <div id="manual-form-section" class="hidden mt-6 pt-6 border-t border-slate-100 text-center">
+                <p class="text-xs text-slate-400 mb-3">Got a physical referral card or different code?</p>
+                <form onsubmit="handleManualCodeSubmit(event)" class="flex gap-2">
+                    <input type="text" id="manual-code-input" placeholder="Enter Loyalty Code" required
+                        class="flex-grow rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold display-font tracking-wide bg-slate-50 focus:bg-white focus:outline-none focus:border-fresh-500 uppercase">
+                    <button type="submit" class="bg-fresh-600 hover:bg-fresh-700 py-2.5 px-4 rounded-xl text-white font-bold text-sm transition">
+                        Apply
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer Details inside the white block -->
+            <div class="text-center mt-6 pt-5 border-t border-slate-100">
+                <p class="text-[10px] text-slate-400 leading-normal">
+                    *Offers must be claimed by scheduling via WhatsApp or Instagram Direct Message. Unique validation codes are required at redemption.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer of the Web Page -->
+    <footer class="w-full text-center py-8 text-xs text-slate-400 px-6">
+        <p>&copy; 2026 Super Fresh Trinidad Ltd. All rights reserved.</p>
+        <div class="flex items-center justify-center gap-4 mt-2 font-medium text-slate-500">
+            <a href="https://www.instagram.com/superfreshtt/" target="_blank" class="hover:text-fresh-600 transition">Instagram</a>
+            <span class="text-slate-300">&bull;</span>
+            <a href="https://wa.me/18683273293" class="hover:text-fresh-600 transition">WhatsApp Support</a>
+            <span class="text-slate-300">&bull;</span>
+            <a href="https://www.tiktok.com/@superfreshtt" target="_blank" class="hover:text-fresh-600 transition">TikTok</a>
+        </div>
+    </footer>
+
+    <!-- Global Floating Feedback Toast -->
+    <div id="global-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-800 text-white px-5 py-3 rounded-full text-sm font-semibold flex items-center gap-2 shadow-xl opacity-0 transform translate-y-4 pointer-events-none transition-all duration-300 z-50">
+        <i id="global-toast-icon" class="fa-solid fa-circle-check text-fresh-400"></i>
+        <span id="global-toast-message">Voucher code copied!</span>
     </div>
 
+    <!-- Extraction and Interaction JS Logic -->
     <script>
-        // Extract URL parameter helper
-        const urlParams = new URLSearchParams(window.location.search);
-        const discount = urlParams.get('discount') || '0';
-        const name = decodeURIComponent(urlParams.get('name') || 'Valued Guest');
-        const code = urlParams.get('code') || 'FRESH24';
+        // Default Configs
+        let currentCode = "FRESH-LOYALTY";
+        let currentDiscount = "15";
+        let currentName = "Valued Customer";
 
-        // Update the page elements dynamically
-        document.getElementById('discountText').innerText = `${discount}% OFF`;
-        document.getElementById('recipientName').innerText = name;
-        document.getElementById('voucherCode').innerText = code;
-        
-        // Dynamically adjust heading text based on name presence
-        if (name !== 'Valued Guest') {
-            document.getElementById('headingText').innerText = `A sparkling cleaning gift for ${name}!`;
+        // Extract Query Parameters on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const codeParam = urlParams.get('code');
+            const discountParam = urlParams.get('discount');
+            const nameParam = urlParams.get('name');
+
+            if (codeParam) currentCode = codeParam.toUpperCase().trim();
+            if (discountParam) currentDiscount = discountParam.trim();
+            if (nameParam) currentName = nameParam.trim();
+
+            updateVoucherUI();
+
+            // Always display manual form state when loading generic, or if people want to review another code
+            document.getElementById('manual-form-section').classList.remove('hidden');
+        });
+
+        // Update the visual fields in the Card
+        function updateVoucherUI() {
+            document.getElementById('voucher-code').textContent = currentCode;
+            document.getElementById('voucher-discount').textContent = currentDiscount + "%";
+            document.getElementById('voucher-name').textContent = currentName;
+
+            // Tailor the title greetings if name is active
+            if (currentName !== "Valued Customer" && currentName !== "") {
+                document.getElementById('welcome-message').textContent = `Savings For ${currentName}!`;
+                document.getElementById('sub-message').textContent = `Congratulations on your exclusive client referral gift.`;
+            } else {
+                document.getElementById('welcome-message').textContent = "Your Savings are Ready!";
+                document.getElementById('sub-message').textContent = "Unlock professional home and office cleaning discounts";
+            }
+        }
+
+        // Copy Code Functionality with neat animations
+        function copyVoucherCode() {
+            navigator.clipboard.writeText(currentCode).then(() => {
+                // Showing code card level toast
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                
+                // Reset code card level toast
+                setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2000);
+            }).catch(err => {
+                showGlobalToast("Failed to copy automatically! Code: " + currentCode, false);
+            });
+        }
+
+        // WhatsApp direct message redirect with customized prefilled text
+        function redeemWhatsApp() {
+            const message = `Hi Super Fresh! My cleaning discount code is: ${currentCode} (${currentDiscount}% OFF). I would like to schedule a booking.`;
+            const encodedText = encodeURIComponent(message);
+            const url = `https://wa.me/18683273293?text=${encodedText}`;
+            window.open(url, '_blank');
+        }
+
+        // Instagram dual-action text copy and ig.me direct message link
+        function redeemInstagram() {
+            const message = `Hi Super Fresh! My cleaning discount code is: ${currentCode} (${currentDiscount}% OFF).`;
+            
+            // First, copy message code automatically to support straightforward DMs
+            navigator.clipboard.writeText(message).then(() => {
+                showGlobalToast("Direct Message copied! Opening Instagram...", true);
+                
+                // Allow user to digest toast message shortly then redirect
+                setTimeout(() => {
+                    window.open('https://ig.me/m/superfreshtt', '_blank');
+                }, 1200);
+            }).catch(() => {
+                // Secondary backup if copy fails
+                window.open('https://ig.me/m/superfreshtt', '_blank');
+            });
+        }
+
+        // Handler for manual custom voucher code insertions
+        function handleManualCodeSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('manual-code-input');
+            const code = input.value.trim();
+            if (code) {
+                currentCode = code.toUpperCase();
+                // Optionally maintain previous discount / default, or set general standard
+                updateVoucherUI();
+                showGlobalToast("Voucher code applied!", true);
+                input.value = "";
+            }
+        }
+
+        // Helper global feedback toaster notification
+        function showGlobalToast(text, isSuccess) {
+            const toast = document.getElementById('global-toast');
+            const messageEl = document.getElementById('global-toast-message');
+            const iconEl = document.getElementById('global-toast-icon');
+
+            messageEl.textContent = text;
+            if (isSuccess) {
+                iconEl.className = "fa-solid fa-circle-check text-fresh-400";
+            } else {
+                iconEl.className = "fa-solid fa-circle-xmark text-red-400";
+            }
+
+            // Animate In active toast
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                // Animate Out active toast
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
         }
     </script>
 </body>
